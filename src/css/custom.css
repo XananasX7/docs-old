@@ -6,6 +6,8 @@
 
 /* You can override the default Infima variables here. */
 :root {
+  --ifm-container-width: 1280px;
+  --ifm-container-width-xl: 1280px;
   --ifm-color-primary: #16a0dd;
   --ifm-color-primary-dark: #148fc7;
   --ifm-color-primary-darker: #127fb1;
@@ -93,4 +95,17 @@ figcaption {
   margin-top: 0.5em;
   text-align: center;
   color: #7b7b7b;
+}
+
+/* Center the docs layout, matching Bun docs style */
+.main-wrapper {
+  max-width: var(--ifm-container-width);
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (min-width: 1440px) {
+  .main-wrapper {
+    max-width: var(--ifm-container-width-xl);
+  }
 }
