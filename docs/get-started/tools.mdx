@@ -1,0 +1,158 @@
+---
+title: "User-Facing Tools"
+description: "An overview of the tools available to tscircuit users"
+sidebar_position: 3
+---
+
+# tscircuit User-Facing Tools
+
+tscircuit provides several tools to help you design, preview, and export circuits.
+Here's an overview of everything available to you as a user.
+
+---
+
+## Online Editor — tscircuit.com
+
+**URL:** [https://tscircuit.com](https://tscircuit.com)
+
+The easiest way to get started with tscircuit. The online editor lets you write
+circuit code in TypeScript/TSX and instantly see a live preview — no installation
+required.
+
+**Features:**
+- Live schematic and PCB preview
+- Built-in TypeScript support with component auto-complete
+- Share circuits via URL
+- Browse and fork community circuits from the registry
+- Export to Gerber, BOM (CSV), and other formats
+
+:::tip
+Hit **"New"** at the top of [tscircuit.com](https://tscircuit.com) to start a
+new circuit immediately — no account required!
+:::
+
+---
+
+## CLI — `tsci`
+
+**Install:** `npm install -g tscircuit`
+
+The `tsci` command-line interface is for developers who prefer to work locally
+in their own editor and version control workflow.
+
+**Key commands:**
+
+| Command | Description |
+|---------|-------------|
+| `tsci dev` | Start a local development server with live preview |
+| `tsci build` | Build the circuit and generate output files |
+| `tsci push` | Publish your circuit to the tscircuit registry |
+| `tsci add <component>` | Add a component from the registry |
+
+**Example:**
+
+```bash
+# Install the CLI
+npm install -g tscircuit
+
+# Create a new project
+mkdir my-circuit && cd my-circuit
+tsci init
+
+# Start live development server
+tsci dev
+```
+
+The `tsci dev` command opens a browser preview that hot-reloads as you save
+changes to your circuit files.
+
+---
+
+## PCB Viewer
+
+**URL:** [https://github.com/tscircuit/pcb-viewer](https://github.com/tscircuit/pcb-viewer)
+
+An interactive, embeddable PCB viewer component for React applications. Used
+inside the tscircuit editor to display PCB layouts.
+
+**Features:**
+- Pan and zoom
+- Layer visibility controls (F.Cu, B.Cu, silkscreen, etc.)
+- Component highlight on hover
+- Drill hole visualization
+
+You can embed the PCB viewer in your own React app:
+
+```tsx
+import { PCBViewer } from "@tscircuit/pcb-viewer"
+
+export default function App() {
+  return (
+    <PCBViewer soup={circuitSoup} />
+  )
+}
+```
+
+---
+
+## 3D Viewer
+
+The 3D Viewer renders your circuit board as a realistic three-dimensional model,
+useful for visualizing component placement and checking for physical clearances.
+
+It is accessible directly in the online editor — look for the **3D** tab in the
+preview panel.
+
+**Features:**
+- Photorealistic component and board rendering
+- Rotate, pan, and zoom the 3D model
+- Visualize component heights and board shape
+
+---
+
+## Autorouter — autorouting.com
+
+**URL:** [https://autorouting.com](https://autorouting.com)
+
+The tscircuit autorouter playground. You can paste in circuit soup JSON and run
+the autorouter interactively to see how traces are routed across a PCB.
+
+Useful for:
+- Testing and benchmarking different routing algorithms
+- Visualizing trace routing for complex boards
+- Contributing to or experimenting with routing improvements
+
+The autorouter is also integrated into the build pipeline — when you run
+`tsci build`, it automatically routes your circuit's traces.
+
+---
+
+## Registry — registry.tscircuit.com
+
+**URL:** [https://registry.tscircuit.com](https://registry.tscircuit.com)
+
+The tscircuit component registry is a public library of reusable circuit
+components shared by the community — similar to npm but for circuit components.
+
+**Features:**
+- Search for chips, modules, and reference circuits
+- Publish your own components with `tsci push`
+- Import components directly in your code:
+
+```tsx
+import { ESP32 } from "@tsci/ESP32"
+import { NE555 } from "@tsci/NE555"
+```
+
+---
+
+## Summary
+
+| Tool | Best For |
+|------|----------|
+| [tscircuit.com editor](https://tscircuit.com) | Quick experiments, sharing circuits |
+| `tsci` CLI | Local development, version control |
+| PCB Viewer | Embedded PCB previews in React apps |
+| 3D Viewer | Physical inspection of board layout |
+| [autorouting.com](https://autorouting.com) | Routing research and experimentation |
+| Registry | Discovering and sharing components |
