@@ -1,0 +1,156 @@
+---
+title: "tscircuit Repositories"
+description: "An overview of the tscircuit ecosystem repositories and how to contribute to each one"
+sidebar_position: 1
+---
+
+# tscircuit Repositories
+
+The tscircuit ecosystem is made up of many open-source repositories. This guide
+will help you find the right repository to contribute to, understand what each
+one does, and get started with development.
+
+All repositories are hosted on [GitHub under the tscircuit organization](https://github.com/tscircuit).
+
+---
+
+## Core Libraries
+
+### [`tscircuit/core`](https://github.com/tscircuit/core)
+
+The heart of tscircuit. This library contains the React-based circuit component
+system that transforms JSX circuit descriptions into the internal circuit soup
+format. It handles component rendering, layout, and the conversion pipeline from
+schematic to PCB.
+
+**Good for:** React/TypeScript contributors, circuit EDA knowledge, component development
+**Tech stack:** TypeScript, React, Bun
+
+---
+
+### [`tscircuit/circuit-to-svg`](https://github.com/tscircuit/circuit-to-svg)
+
+Converts circuit soup (the internal circuit representation) into SVG for
+rendering schematics and PCB layouts. Powers the visual output seen in the
+editor and documentation.
+
+**Good for:** SVG/graphics contributors, schematic rendering
+**Tech stack:** TypeScript
+
+---
+
+### [`tscircuit/schematic-trace-solver`](https://github.com/tscircuit/schematic-trace-solver)
+
+A solver that determines the optimal routing of schematic traces between
+components. Takes positions and port information and routes wires in a clean,
+readable way.
+
+**Good for:** Algorithm contributors, graph theory enthusiasts
+**Tech stack:** TypeScript
+
+---
+
+## Viewers & UI Tools
+
+### [`tscircuit/pcb-viewer`](https://github.com/tscircuit/pcb-viewer)
+
+An interactive PCB viewer component built with React and WebGL. Used to render
+and inspect PCB layouts in the browser. Can be embedded in any React application.
+
+**Good for:** React/WebGL contributors, PCB visualization
+**Tech stack:** TypeScript, React, WebGL
+
+---
+
+### [`tscircuit/runframe`](https://github.com/tscircuit/runframe)
+
+The in-browser circuit runner and preview frame used on [tscircuit.com](https://tscircuit.com).
+RunFrame compiles and executes tscircuit code in the browser using WebAssembly
+and displays the resulting schematic and PCB views.
+
+**Good for:** Browser runtime contributors, WASM, Vite/build tooling
+**Tech stack:** TypeScript, React, WASM
+
+---
+
+### [`tscircuit/3d-viewer`](https://github.com/tscircuit/3d-viewer)
+
+A 3D PCB viewer that renders circuit boards in three dimensions using Three.js.
+Allows users to inspect component placement and board shape in a realistic view.
+
+**Good for:** 3D graphics / Three.js contributors
+**Tech stack:** TypeScript, React, Three.js
+
+---
+
+## CLI & Developer Tools
+
+### [`tscircuit/cli`](https://github.com/tscircuit/cli)
+
+The `tsci` command-line interface for developing tscircuit projects locally.
+Supports `tsci dev` for live preview, `tsci build` for generating Gerber/BOM
+outputs, and `tsci push` for publishing to the registry.
+
+**Good for:** CLI tooling contributors, Node.js/Bun developers
+**Tech stack:** TypeScript, Bun
+
+---
+
+### [`tscircuit/file-server`](https://github.com/tscircuit/file-server)
+
+A lightweight local development server that watches circuit source files and
+serves them over HTTP for the RunFrame preview. Used by `tsci dev` under the hood.
+
+**Good for:** Dev-server / file-watcher contributors
+**Tech stack:** TypeScript, Bun
+
+---
+
+## Autorouting
+
+### [`tscircuit/autorouting`](https://github.com/tscircuit/autorouting) · [autorouting.com](https://autorouting.com)
+
+The PCB autorouter that automatically finds trace routes between pads on a
+circuit board. Includes both the solver algorithm and the [autorouting.com](https://autorouting.com)
+web playground where you can test and benchmark routing algorithms.
+
+**Good for:** Algorithms, graph search, PCB routing research
+**Tech stack:** TypeScript, React
+
+---
+
+## Converters & Interoperability
+
+### [`tscircuit/converters`](https://github.com/tscircuit/converters)
+
+Handles conversion between different EDA file formats and tscircuit's internal
+circuit soup format. Includes importers and exporters for formats such as KiCad,
+Gerber, BOM (CSV), and more.
+
+**Good for:** EDA format contributors, file parsing
+**Tech stack:** TypeScript
+
+---
+
+## Documentation
+
+### [`tscircuit/docs`](https://github.com/tscircuit/docs)
+
+The documentation site you're reading right now! Built with [Docusaurus](https://docusaurus.io/).
+Contributions to docs, tutorials, API reference pages, and examples are very welcome.
+
+**Good for:** Technical writers, developers who want to improve docs
+**Tech stack:** TypeScript, Docusaurus, MDX
+
+---
+
+## Getting Started with Contributing
+
+1. **Pick a repository** from the list above that matches your interests.
+2. **Read the `CONTRIBUTING.md`** in that repository (if present) for repo-specific guidelines.
+3. **Look for `good first issue` labels** on GitHub — these are curated for new contributors.
+4. **Join the community** on [Discord](https://tscircuit.com/community/discord) to ask questions and discuss ideas.
+
+All tscircuit repositories use **Bun** as the package manager and **Biome** for
+linting/formatting. Make sure to run `bun install` and `bun run check` before
+submitting a PR.
