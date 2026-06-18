@@ -1,22 +1,84 @@
 ---
 title: '<chip />'
+description: "Comprehensive documentation for the chip component — the general-purpose IC component in tscircuit"
 ---
 
-The chip component is a general-purpose way to create any chip. It's typically
-represented as a rectangular box with pins on the sides on a schematic, and can
-use the `footprint` prop to specify the footprint (physical package) of the chip
-when placed on the PCB.
+# `<chip />`
 
+The `<chip />` component is the general-purpose way to represent any integrated
+circuit (IC) or custom chip in tscircuit.
 
-![](/img/a555timer_schematic.png)
+:::note Renamed from `<bug />`
+In older versions of tscircuit, this component was named `<bug />`. It has been
+**renamed to `<chip />`**. All new code should use `<chip />`. The `<bug />` name
+is deprecated and will be removed in a future release.
+:::
 
-![](/img/a555timer_pcb.png)
+On a schematic, a `<chip />` is rendered as a rectangular box with named pins on
+the sides. On the PCB, it uses the `footprint` prop to determine the physical
+package and pad layout.
 
-## Example Usage
+---
 
-```tsx a555Timer.tsx
+## Schematic Appearance
+
+![555 Timer schematic view](/img/a555timer_schematic.png)
+
+## PCB Appearance
+
+![555 Timer PCB view](/img/a555timer_pcb.png)
+
+---
+
+## Props
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `name` | `string` | **Required.** The reference designator for this chip (e.g. `"U1"`). |
+| `footprint` | `string \| ReactElement` | The physical footprint/package. Can be a string like `"soic8"` or a footprint element like `<DualInlinePackage />`. |
+| `pinLabels` | `Record<string, string>` | Maps pin numbers to human-readable pin names (e.g. `{ "1": "GND", "2": "VCC" }`). |
+| `schPortArrangement` | `object` | Controls how many pins are placed on each side of the schematic symbol. See [Port Arrangement](#port-arrangement) below. |
+| `supplierPartNumbers` | `object` | Optional supplier part numbers for BOM generation (e.g. `{ lcsc: "C9900" }`). |
+| `cadModel` | `object` | Optional 3D CAD model reference for the 3D viewer. |
+
+---
+
+## Basic Example
+
+```tsx SimpleChip.tsx
+export const SimpleChip = () => (
+  <chip
+    name="U1"
+    footprint="soic8"
+    pinLabels={{
+      "1": "VCC",
+      "2": "GND",
+      "3": "IN",
+      "4": "OUT",
+      "5": "EN",
+      "6": "FB",
+      "7": "NC",
+      "8": "NC",
+    }}
+    schPortArrangement={{
+      left_size: 4,
+      right_size: 4,
+    }}
+  />
+)
+```
+
+---
+
+## 555 Timer Example
+
+A classic NE555 timer chip using the `<chip />` component:
+
+```tsx A555Timer.tsx
+import { DualInlinePackage } from "@tscircuit/footprints"
+
 export const A555Timer = ({ name, footprint, ...props }) => (
-  <bug
+  <chip
     name={name}
     footprint={footprint ?? <DualInlinePackage pad_count={8} />}
     schPortArrangement={{
@@ -36,4 +98,123 @@ export const A555Timer = ({ name, footprint, ...props }) => (
     {...props}
   />
 )
+```
+
+---
+
+## Microcontroller Example
+
+An ESP32 module using a larger pin count:
+
+```tsx ESP32Module.tsx
+export const ESP32Module = ({ name = "U1", ...props }) => (
+  <chip
+    name={name}
+    footprint="esp32-wroom-32"
+    schPortArrangement={{
+      left_size: 20,
+      right_size: 20,
+    }}
+    pinLabels={{
+      "1":  "GND",
+      "2":  "3V3",
+      "3":  "EN",
+      "4":  "IO34",
+      "5":  "IO35",
+      "6":  "IO32",
+      "7":  "IO33",
+      "8":  "IO25",
+      "9":  "IO26",
+      "10": "IO27",
+      "11": "IO14",
+      "12": "IO12",
+      "13": "GND",
+      "14": "IO13",
+      "15": "IO15",
+      "16": "IO2",
+      "17": "IO0",
+      "18": "IO4",
+      "19": "IO16",
+      "20": "IO17",
+      "21": "IO5",
+      "22": "IO18",
+      "23": "IO19",
+      "24": "IO21",
+      "25": "RXD0",
+      "26": "TXD0",
+      "27": "IO22",
+      "28": "IO23",
+      "29": "GND",
+      "30": "3V3",
+    }}
+    {...props}
+  />
+)
+```
+
+---
+
+## Port Arrangement
+
+The `schPortArrangement` prop controls how pins are laid out around the
+schematic symbol. You can specify a fixed count per side, or an explicit list
+of pin numbers for each side.
+
+### Fixed counts per side
+
+```tsx
+schPortArrangement={{
+  left_size: 4,   // 4 pins on the left side
+  right_size: 4,  // 4 pins on the right side
+  top_size: 2,    // 2 pins on the top (optional)
+  bottom_size: 2, // 2 pins on the bottom (optional)
+}}
+```
+
+### Explicit pin lists per side
+
+```tsx
+schPortArrangement={{
+  left_side:   { pins: [1, 2, 3, 4] },
+  right_side:  { pins: [5, 6, 7, 8] },
+  top_side:    { pins: [9, 10] },
+  bottom_side: { pins: [11, 12] },
+}}
+```
+
+---
+
+## Using Registry Components
+
+Instead of writing `<chip />` directly, you can import pre-built chip components
+from the tscircuit registry. These already have the correct footprint, pin
+labels, and port arrangement baked in:
+
+```tsx
+import { NE555 } from "@tsci/NE555"
+import { ESP32 } from "@tsci/ESP32"
+
+export const MyCircuit = () => (
+  <board width="50mm" height="40mm">
+    <NE555 name="U1" />
+    <ESP32 name="U2" />
+  </board>
+)
+```
+
+Browse available components at [registry.tscircuit.com](https://registry.tscircuit.com).
+
+---
+
+## Migration from `<bug />`
+
+If you have existing code using the old `<bug />` component name, replace it
+with `<chip />`. The props are identical — it is a pure rename:
+
+```tsx
+// ❌ Old (deprecated)
+<bug name="U1" footprint="soic8" pinLabels={{ "1": "VCC" }} />
+
+// ✅ New
+<chip name="U1" footprint="soic8" pinLabels={{ "1": "VCC" }} />
 ```
